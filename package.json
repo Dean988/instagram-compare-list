@@ -1,0 +1,10 @@
+{
+  "name": "instagram-compare-list",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "compare": "node ./scripts/compare.mjs"
+  }
+}

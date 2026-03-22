@@ -1,0 +1,14 @@
+node_modules/
+coverage/
+dist/
+.DS_Store
+Thumbs.db
+contacts/
+followers_and_following/
+followers_*.html
+following.html
+recent_*.html
+removed_*.html
+close_friends.html
+*.zip
+local-results/

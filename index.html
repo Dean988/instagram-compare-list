@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <meta
+      name="description"
+      content="Confronta following e followers di Instagram direttamente nel browser e trova chi non ti segue."
+    />
+    <title>Instagram Compare List</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="ambient ambient-left"></div>
+      <div class="ambient ambient-right"></div>
+
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Instagram compare tool</p>
+          <h1>Scopri chi non ti segue con un upload.</h1>
+          <p class="hero-text">
+            Carica i file export di Instagram, lascia lavorare il parser e
+            ottieni la lista dei profili che segui ma che non ti seguono indietro.
+          </p>
+          <div class="hero-badges">
+            <span class="badge">100% browser-side</span>
+            <span class="badge">Drag and drop</span>
+            <span class="badge">No server, no leak</span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <p class="hero-card-label">Workflow</p>
+          <ol class="hero-steps">
+            <li>Carica `following.html` oppure una lista testuale.</li>
+            <li>Carica uno o piu file `followers_*.html`.</li>
+            <li>Leggi, copia o esporta i nomi non reciproci.</li>
+          </ol>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel panel-upload">
+          <div class="panel-head">
+            <div>
+              <p class="section-label">Input</p>
+              <h2>Upload intelligente</h2>
+            </div>
+            <button id="resetAllButton" class="ghost-button" type="button">
+              Resetta tutto
+            </button>
+          </div>
+
+          <div class="drop-grid">
+            <label class="dropzone" for="followingInput" data-kind="following">
+              <input
+                id="followingInput"
+                class="sr-only"
+                type="file"
+                accept=".html,.json,.txt,.csv"
+                multiple
+              />
+              <span class="dropzone-tag">Following</span>
+              <strong>Seguiti da te</strong>
+              <span class="dropzone-text">
+                Seleziona uno o piu file. Supporta export Instagram HTML/JSON,
+                TXT e CSV.
+              </span>
+              <span class="dropzone-cta">Scegli file</span>
+              <ul id="followingFiles" class="file-list"></ul>
+            </label>
+
+            <label class="dropzone" for="followersInput" data-kind="followers">
+              <input
+                id="followersInput"
+                class="sr-only"
+                type="file"
+                accept=".html,.json,.txt,.csv"
+                multiple
+              />
+              <span class="dropzone-tag">Followers</span>
+              <strong>Chi ti segue</strong>
+              <span class="dropzone-text">
+                Carica tutti i file `followers_*.html` che hai esportato.
+              </span>
+              <span class="dropzone-cta">Scegli file</span>
+              <ul id="followersFiles" class="file-list"></ul>
+            </label>
+          </div>
+
+          <div id="statusBar" class="status-bar" aria-live="polite">
+            Aspetto i file per iniziare il confronto.
+          </div>
+        </section>
+
+        <section class="stats-grid" aria-label="Statistiche confronto">
+          <article class="stat-card">
+            <p>Following unici</p>
+            <strong id="followingCount">0</strong>
+          </article>
+          <article class="stat-card">
+            <p>Followers unici</p>
+            <strong id="followersCount">0</strong>
+          </article>
+          <article class="stat-card highlight">
+            <p>Non ti seguono</p>
+            <strong id="nonFollowersCount">0</strong>
+          </article>
+        </section>
+
+        <section class="panel panel-results">
+          <div class="panel-head panel-head-results">
+            <div>
+              <p class="section-label">Output</p>
+              <h2>Lista finale</h2>
+            </div>
+
+            <div class="actions">
+              <label class="search-field">
+                <span class="sr-only">Filtra risultati</span>
+                <input
+                  id="filterInput"
+                  type="search"
+                  placeholder="Filtra username"
+                  autocomplete="off"
+                />
+              </label>
+              <button id="copyButton" class="action-button" type="button">
+                Copia lista
+              </button>
+              <button id="exportButton" class="action-button" type="button">
+                Esporta TXT
+              </button>
+            </div>
+          </div>
+
+          <div id="resultsMeta" class="results-meta">
+            Nessun confronto disponibile per ora.
+          </div>
+
+          <div id="resultsGrid" class="results-grid" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
