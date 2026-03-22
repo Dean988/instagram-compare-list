@@ -52,6 +52,10 @@ export function normalizeUsername(value) {
     return "";
   }
 
+  if (cleaned.length > 30 || cleaned.startsWith("__deleted__")) {
+    return "";
+  }
+
   return cleaned;
 }
 

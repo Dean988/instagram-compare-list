@@ -12,6 +12,10 @@ test("normalizeUsername handles urls and @ prefixes", () => {
     "example.user"
   );
   assert.equal(normalizeUsername("@Test_Name"), "test_name");
+  assert.equal(
+    normalizeUsername("__deleted__bhiebeabdbcbaaabj"),
+    ""
+  );
 });
 
 test("parseUsernamesFromContent extracts usernames from Instagram following html", () => {
